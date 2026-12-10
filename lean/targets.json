@@ -24,6 +24,30 @@
           "value": "定理 2.1(i) 利用矩阵列空间的几何条件推出中点凸性。本题问仅凭该列空间的维数能否得到同样的结论。"
         }
       },
+      "review": {
+        "boundary_cases": "The condition 0 < n excludes size zero and makes the mean well-defined. The rank bound excludes size one and rank-one matrices. The conclusion includes equal pairs and the comparison includes constant tuples.",
+        "correspondence": {
+          "conclusion": "The conclusion is the midpoint inequality for every pair of points of the same interval, with the function value at their midpoint bounded above by the average of the two function values.",
+          "correspondence": "Fin n indexes the rows, columns and input positions. The two subtype-valued averages compute the input mean and the actual row dot product. The premise compares f at the input mean to the mean of f evaluated on the rows.",
+          "definitions": "A nonempty open real interval is a nonempty open convex subset of the real line. A real doubly stochastic matrix has nonnegative entries and unit row and column sums. Jensen convexity is Definition 1.1 with weight one half.",
+          "hypotheses": "The target quantifies every positive n, every such interval and arbitrary real-valued function on it, and each real n by n doubly stochastic matrix of real rank at least two. Equation (2.1) is assumed for every input in the interval power.",
+          "reviewer": "site-review-kiOJ5rgD1wQuWwW8goai45n8xkwpHLiQaizVPOcf6w4",
+          "scope": "Remark 2.2(i) replaces the special column-span premise of Theorem 2.1(i) with the real rank bound. The frozen proposition preserves the forward direction from (2.1) to midpoint convexity of that proposed converse.",
+          "source_statement": "Page 5 of arXiv:2510.03715v1, Remark 2.2(i), last two sentences, asks whether Theorem 2.1(i) still holds for every doubly stochastic matrix of rank at least two. Page 3 supplies equation (2.1) and page 2 supplies Definition 1.1."
+        },
+        "dependencies": "The text uses the positive-integer convention and Definition 1.1 on page 2, the actual inequality (2.1) on page 3, and the question on page 5. Target.lean uses Mathlib for matrix rank, stochasticity and convex combinations.",
+        "domains": "Targets range over arbitrary positive sizes, real matrices and arbitrary nonempty open intervals, including unbounded intervals and the whole line. The functions and inputs use the original interval subtype.",
+        "evidence": {
+          "audit_sha256": "f1424c0e8f12572339e68f00bdb3b6ccb342c7c8d5089209be67a056a93483e5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cb96b484027ba2854a67eff0d36f4695d14c2d21caba9bb7befe269c022b193e"
+        },
+        "nonvacuity": "For example, the two by two identity matrix has rank two and is doubly stochastic. For that matrix the zero function on the entire real line satisfies the all-input comparison.",
+        "preparer": "site-publication-b13ded3c4714eba9fb5e897429551daab9adcd31",
+        "reviewer": "site-review-kiOJ5rgD1wQuWwW8goai45n8xkwpHLiQaizVPOcf6w4",
+        "source_sha256": "2bf757a31486a293fb3b095689e60f3705d69f38222e82387b1334dc5497009d",
+        "target_digest": "64299a8102e2c5fcddc1da7e6dc99459a685aad87c1e9b33d85a57758fcd7760"
+      },
       "source": {
         "authors": [
           "Mátyás Barczy",
@@ -35,7 +59,7 @@
         "revision": "b13ded3c4714eba9fb5e897429551daab9adcd31",
         "sha256": "2bf757a31486a293fb3b095689e60f3705d69f38222e82387b1334dc5497009d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "64299a8102e2c5fcddc1da7e6dc99459a685aad87c1e9b33d85a57758fcd7760"
     }
   }

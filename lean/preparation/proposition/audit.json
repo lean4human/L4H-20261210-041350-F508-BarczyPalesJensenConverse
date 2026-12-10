@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive size excludes an empty mean. Every nonempty open real interval has at least two distinct points, so Definition 1.1 applies.",
+      "clause": "domain-and-function",
+      "conclusion": "Both sides of the eventual midpoint comparison evaluate the same function on points in its original interval, with both endpoints universally quantified.",
+      "definitions": "On the real line, convexity says that a set contains the segment between any two of its points. Together with openness and nonemptiness this describes exactly the stated intervals.",
+      "dependencies": "The positive integer convention and midpoint definition are on page 2. The initial sentence of Theorem 2.1 on page 3 supplies I and f.",
+      "hypotheses": "The I.Nonempty, IsOpen I and Convex ℝ I premises specify the interval. The type I → ℝ permits any function defined on it.",
+      "nonvacuity": "The whole real line meets all interval requirements and admits, for example, the zero function at size two, an admissible matrix size.",
+      "quantifiers": "The initial binders quantify every natural n with 0 < n, every set I with the specified properties, and every function from the subtype I to the reals.",
+      "scope_and_credit": "Barczy–Páles quantify functions on nonempty open intervals in Theorem 2.1. Remark 2.2(i) changes the matrix hypothesis and leaves this domain in force.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries and singular matrices of sufficient rank are legal. The unit row sums are sufficient to keep each row average in the interval.",
+      "clause": "doubly-stochastic",
+      "conclusion": "The comparison uses the row entries of this quantified matrix in intervalRow before the midpoint conclusion is drawn.",
+      "definitions": "Membership in doublyStochastic ℝ (Fin n) imposes nonnegativity of every entry and the requirement that each row and each column sum to one.",
+      "dependencies": "Theorem 2.1(i) uses a real doubly stochastic matrix. The proof on page 3 uses its row probabilities in (2.2) and its column sums in (2.3).",
+      "hypotheses": "The inclusive lower bound on every entry allows zeros and unit row and column sums are imposed on the very matrix whose rank is tested.",
+      "nonvacuity": "The two by two identity matrix has nonnegative entries and each row and column sums to one, with real rank two.",
+      "quantifiers": "The matrix is universally quantified for each given positive size n, and Fin n is used for both the row and column index sets.",
+      "scope_and_credit": "The paper attributes the comparison to an arbitrary real doubly stochastic matrix in the proposed extension of Theorem 2.1(i).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank exactly two is included by the weak inequality. At size one the rank condition cannot hold, while higher sizes may admit singular qualifying matrices.",
+      "clause": "real-rank",
+      "conclusion": "The requested implication is the inequality (2.1) implying midpoint convexity for every qualifying matrix, including when its rank is exactly two.",
+      "definitions": "P.rank measures the rank of a matrix with entries in ℝ, matching the dimension of its real column span in Remark 2.2(i).",
+      "dependencies": "The cited Remark 2.2(i) states the inclusive real rank bound, and Lean uses Mathlib rank for the real matrix P.",
+      "hypotheses": "The comparison assumes 2 ≤ P.rank alongside double stochasticity. The special column-span vector from Theorem 2.1(i) is absent from the proposed extension.",
+      "nonvacuity": "The size-two identity attains the rank bound. The fixed upstream declaration also instantiates the proposition at an admissible size-three matrix.",
+      "quantifiers": "The lower bound is tested on each quantified P at all positive sizes, with the same P used in the all-input comparison.",
+      "scope_and_credit": "The rank-only extension is the open problem posed by Barczy–Páles on page 5. The fixed TrureTuring result is the later refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequality admits equality, including on constant tuples. Row and arithmetic averages stay in I even when that interval is unbounded.",
+      "clause": "all-input-comparison",
+      "conclusion": "The universally quantified comparison is the antecedent of the implication whose consequent is the midpoint inequality for every pair.",
+      "definitions": "intervalMean weights each x_j by 1/n. intervalRow forms the sum over j of p_ij x_j. The sum over i then averages the function values at those row outputs.",
+      "dependencies": "Equation (2.1) on page 3 fixes both sums and their order. Equation (2.2) gives the row formula used by intervalRow.",
+      "hypotheses": "The left-hand value is f of the input mean and is at most the mean of the row-output function values. The positivity of n justifies both real denominators.",
+      "nonvacuity": "For the zero function the comparison holds for every tuple. The fixed upstream counterexample likewise establishes it for all tuples, with equality.",
+      "quantifiers": "The comparison is required for every x : Fin n → I for the same f and P. This is the full tuple quantifier over I to the power n in (2.1).",
+      "scope_and_credit": "This is the functional inequality from Theorem 2.1(i) retained by the Barczy–Páles question. The tuple remains unrestricted inside the given interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case u = v belongs to the quantifier and gives equality. Endpoints selected from an unbounded interval are treated in the same way.",
+      "clause": "midpoint-conclusion",
+      "conclusion": "The value at the midpoint is bounded above by (f u + f v)/2. The Lean expression has the same inequality orientation and averaging weights as the manuscript.",
+      "definitions": "The two-element mean of ![u, v] has real value (u + v)/2. Definition 1.1 with t = 1/2 identifies the displayed inequality as Jensen convexity.",
+      "dependencies": "Definition 1.1 on page 2 and the displayed inequality at the top of page 5 fix the meaning. Lean reuses its interval mean at size two.",
+      "hypotheses": "The same f is evaluated at the midpoint and both endpoints. The midpoint belongs to I by interval convexity.",
+      "nonvacuity": "The interval is nonempty and open, so the pair quantifier is populated and also includes distinct pairs. The fixed refutation exhibits failure at one legal pair.",
+      "quantifiers": "The two final binders range independently over all u and v in I after the all-input premise, so every pair is covered.",
+      "scope_and_credit": "The original question seeks Jensen convexity in the midpoint sense. Theorem 2.1(ii), which proves the opposite implication, is a separate result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Weight zero is permitted, and convexity covers bounded or unbounded open intervals, including the entire real line.",
+      "clause": "interval-membership",
+      "conclusion": "The mean, row outputs and two-point midpoint are all valid arguments for the given subtype function without requiring its extension to ℝ.",
+      "definitions": "intervalCombination builds a point of the subtype I from weights that are nonnegative and sum to one, using convexity of I.",
+      "dependencies": "The argument following equation (2.2) on page 3 places row sums in I by convexity. The Lean helper uses Mathlib Convex.sum_mem for these weighted averages.",
+      "hypotheses": "The arithmetic mean uses 1/n weights with n positive. The row average uses the corresponding row of the doubly stochastic matrix and its nonnegative unit-sum weights.",
+      "nonvacuity": "The whole-line instance provides legal inputs for every finite size. Nonempty intervals provide constant tuples in every admissible size.",
+      "quantifiers": "Each finite choice of legal inputs has an arithmetic mean in I, and for every row index its row average belongs to the same interval.",
+      "scope_and_credit": "This well-definedness follows from the original interval and stochasticity assumptions used by Barczy–Páles. It leaves every eligible interval and matrix in scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cb96b484027ba2854a67eff0d36f4695d14c2d21caba9bb7befe269c022b193e",
+  "repository": "lean4human/L4H-20261210-041350-F508-BarczyPalesJensenConverse",
+  "reviewer_operation": "site-review-kiOJ5rgD1wQuWwW8goai45n8xkwpHLiQaizVPOcf6w4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final two sentences of Remark 2.2(i) invoke Theorem 2.1(i) with real rank at least two as the matrix condition alongside double stochasticity. Reading equation (2.1) on page 3, Definition 1.1 on page 2 and the displayed midpoint inequality on page 5 accounts for the full implication. The target quantifies each positive size, each nonempty open real interval, each arbitrary subtype function and each admissible real matrix. It preserves the all-tuple comparison as the premise and the all-pair midpoint inequality as the conclusion. The frozen manuscript also records why every average is in the interval. Theorem 2.1(ii) and the later circulant cases are separately proved results.",
+  "source_digest": "2bf757a31486a293fb3b095689e60f3705d69f38222e82387b1334dc5497009d",
+  "target_id": "proposition"
+}
