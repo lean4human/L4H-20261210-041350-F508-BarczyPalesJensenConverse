@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a positive integer, $I\\subseteq\\mathbb{R}$ a nonempty open interval, and $f:I\\to\\mathbb{R}$ an arbitrary function.",
+      "id": "domain-and-function",
+      "lean_fragment": "  ∀ (n : ℕ) (hn : 0 < n) (I : Set ℝ), I.Nonempty → IsOpen I →\n    ∀ (hI : Convex ℝ I) (f : I → ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P=(p_{ij})$ be a real $n\\times n$ matrix with nonnegative entries and with every row and column summing to $1$.",
+      "id": "doubly-stochastic",
+      "lean_fragment": "      (P : Matrix (Fin n) (Fin n) ℝ) (hP : P ∈ doublyStochastic ℝ (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that $\\operatorname{rank}_{\\mathbb{R}}(P)\\ge 2$.",
+      "id": "real-rank",
+      "lean_fragment": "      2 ≤ P.rank →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that for every $(x_1,\\ldots,x_n)\\in I^n$,\n$$\nf\\!\\left(\\frac{1}{n}\\sum_{j=1}^{n}x_j\\right)\\le \\frac{1}{n}\\sum_{i=1}^{n} f\\!\\left(\\sum_{j=1}^{n} p_{ij}x_j\\right).\n$$",
+      "id": "all-input-comparison",
+      "lean_fragment": "      (∀ x : Fin n → I,\n        f (intervalMean hI hn x) ≤ (∑ i, f (intervalRow hI P hP x i)) / n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $f$ be Jensen convex on $I$, meaning that the following inequality holds for every $u,v\\in I$?\n$$\nf\\!\\left(\\frac{u+v}{2}\\right)\\le\\frac{f(u)+f(v)}{2}.\n$$",
+      "id": "midpoint-conclusion",
+      "lean_fragment": "      ∀ u v : I,\n        f (intervalMean hI (by norm_num : 0 < 2) ![u, v]) ≤ (f u + f v) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The interval $I$ can be unbounded, including $I=\\mathbb{R}$. The arithmetic mean and each matrix row average belong to $I$ by convexity of the interval.",
+      "id": "interval-membership",
+      "lean_fragment": "private noncomputable def intervalCombination {I : Set ℝ} (hI : Convex ℝ I) {n : ℕ}\n    (w : Fin n → ℝ) (hw0 : ∀ i, 0 ≤ w i) (hw1 : ∑ i, w i = 1)\n    (x : Fin n → I) : I :=\n  ⟨∑ i, w i * (x i : ℝ), by\n    simpa only [smul_eq_mul] using hI.sum_mem\n      (fun i _ => hw0 i) hw1 (fun i _ => (x i).property)⟩\n\n/-- The arithmetic mean, with membership proved in the original interval. -/\nprivate noncomputable def intervalMean {I : Set ℝ} (hI : Convex ℝ I) {n : ℕ} (hn : 0 < n)\n    (x : Fin n → I) : I :=\n  intervalCombination hI (fun _ => (n : ℝ)⁻¹)\n    (fun _ => inv_nonneg.mpr (Nat.cast_nonneg n))\n    (by simp [ne_of_gt hn]) x\n\n/-- An actual matrix row output in the original interval. -/\nprivate noncomputable def intervalRow {I : Set ℝ} (hI : Convex ℝ I) {n : ℕ}\n    (P : Matrix (Fin n) (Fin n) ℝ) (hP : P ∈ doublyStochastic ℝ (Fin n))\n    (x : Fin n → I) (i : Fin n) : I :=\n  intervalCombination hI (P i)\n    (fun j => (mem_doublyStochastic_iff_sum.mp hP).1 i j)\n    ((mem_doublyStochastic_iff_sum.mp hP).2.1 i) x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b13ded3c4714eba9fb5e897429551daab9adcd31",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the complete rank-only implication using functions on the original interval. It retains every input tuple in the premise and every pair in the midpoint conclusion. The cited upstream theorem supplies the negation of that universal target.",
+      "credit": "Mátyás Barczy and Zsolt Páles posed the question in Remark 2.2(i) of arXiv:2510.03715v1 on 4 October 2025. The later formal refutation is attributed to TrureTuring at the fixed revision cited in the dossier.",
+      "motivation": "The original converse uses a particular difference of averages of coordinate vectors in the column span of the doubly stochastic matrix. Remark 2.2(i) asks whether the real rank bound alone suffices.",
+      "statement": "Let $n$ be a positive integer, $I\\subseteq\\mathbb{R}$ a nonempty open interval, and $f:I\\to\\mathbb{R}$ an arbitrary function. Let $P=(p_{ij})$ be a real $n\\times n$ matrix with nonnegative entries and with every row and column summing to $1$. Assume that $\\operatorname{rank}_{\\mathbb{R}}(P)\\ge 2$.\n\nSuppose that for every $(x_1,\\ldots,x_n)\\in I^n$,\n$$\nf\\!\\left(\\frac{1}{n}\\sum_{j=1}^{n}x_j\\right)\\le \\frac{1}{n}\\sum_{i=1}^{n} f\\!\\left(\\sum_{j=1}^{n} p_{ij}x_j\\right).\n$$\n\nMust $f$ be Jensen convex on $I$, meaning that the following inequality holds for every $u,v\\in I$?\n$$\nf\\!\\left(\\frac{u+v}{2}\\right)\\le\\frac{f(u)+f(v)}{2}.\n$$",
+      "title": "Barczy–Páles’s Jensen convexity converse for doubly stochastic matrices of rank at least two"
+    },
+    "zh": {
+      "contribution": "Lean 在原区间子类型上量化任意函数，保留假设中的所有输入元组和结论中的所有点对，固定只要求秩至少为二的完整逆命题。引文中的上游定理给出该全称命题的否定。",
+      "credit": "Mátyás Barczy 与 Zsolt Páles 在 2025 年 10 月 4 日的 arXiv:2510.03715v1 注 2.2(i) 中提出原问题。后续形式化否证归于引文所固定版本中的 TrureTuring 声明。",
+      "motivation": "原定理的逆向蕴含要求矩阵列空间包含两个坐标基向量均值之差。注 2.2(i) 问实矩阵的秩至少为二是否已足以推出 Jensen 凸性。",
+      "statement": "设 $n$ 为正整数，$I\\subseteq\\mathbb{R}$ 为非空开区间，$f:I\\to\\mathbb{R}$ 为任意函数。设 $P=(p_{ij})$ 为 $n\\times n$ 实矩阵，元素均非负，每行与每列的元素之和均为 $1$。假设 $\\operatorname{rank}_{\\mathbb{R}}(P)\\ge 2$。\n\n假设对每个 $(x_1,\\ldots,x_n)\\in I^n$ 都有\n$$\nf\\!\\left(\\frac{1}{n}\\sum_{j=1}^{n}x_j\\right)\\le \\frac{1}{n}\\sum_{i=1}^{n} f\\!\\left(\\sum_{j=1}^{n} p_{ij}x_j\\right).\n$$\n\n$f$ 是否必然在 $I$ 上 Jensen 凸，即对任意 $u,v\\in I$ 都满足下列不等式？\n$$\nf\\!\\left(\\frac{u+v}{2}\\right)\\le\\frac{f(u)+f(v)}{2}.\n$$",
+      "title": "Barczy–Páles 关于秩至少为 2 的双随机矩阵的 Jensen 凸性逆命题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041350-F508-BarczyPalesJensenConverse",
+  "review_scope": {
+    "boundary_cases": "The condition 0 < n excludes size zero and makes the mean well-defined. The rank bound excludes size one and rank-one matrices. The conclusion includes equal pairs and the comparison includes constant tuples.",
+    "correspondence": {
+      "conclusion": "The conclusion is the midpoint inequality for every pair of points of the same interval, with the function value at their midpoint bounded above by the average of the two function values.",
+      "correspondence": "Fin n indexes the rows, columns and input positions. The two subtype-valued averages compute the input mean and the actual row dot product. The premise compares f at the input mean to the mean of f evaluated on the rows.",
+      "definitions": "A nonempty open real interval is a nonempty open convex subset of the real line. A real doubly stochastic matrix has nonnegative entries and unit row and column sums. Jensen convexity is Definition 1.1 with weight one half.",
+      "hypotheses": "The target quantifies every positive n, every such interval and arbitrary real-valued function on it, and each real n by n doubly stochastic matrix of real rank at least two. Equation (2.1) is assumed for every input in the interval power.",
+      "reviewer": "site-review-kiOJ5rgD1wQuWwW8goai45n8xkwpHLiQaizVPOcf6w4",
+      "scope": "Remark 2.2(i) replaces the special column-span premise of Theorem 2.1(i) with the real rank bound. The frozen proposition preserves the forward direction from (2.1) to midpoint convexity of that proposed converse.",
+      "source_statement": "Page 5 of arXiv:2510.03715v1, Remark 2.2(i), last two sentences, asks whether Theorem 2.1(i) still holds for every doubly stochastic matrix of rank at least two. Page 3 supplies equation (2.1) and page 2 supplies Definition 1.1."
+    },
+    "dependencies": "The text uses the positive-integer convention and Definition 1.1 on page 2, the actual inequality (2.1) on page 3, and the question on page 5. Target.lean uses Mathlib for matrix rank, stochasticity and convex combinations.",
+    "domains": "Targets range over arbitrary positive sizes, real matrices and arbitrary nonempty open intervals, including unbounded intervals and the whole line. The functions and inputs use the original interval subtype.",
+    "nonvacuity": "For example, the two by two identity matrix has rank two and is doubly stochastic. For that matrix the zero function on the entire real line satisfies the all-input comparison.",
+    "preparer": "site-publication-b13ded3c4714eba9fb5e897429551daab9adcd31",
+    "reviewer": "site-review-kiOJ5rgD1wQuWwW8goai45n8xkwpHLiQaizVPOcf6w4",
+    "source_sha256": "2bf757a31486a293fb3b095689e60f3705d69f38222e82387b1334dc5497009d",
+    "target_digest": "64299a8102e2c5fcddc1da7e6dc99459a685aad87c1e9b33d85a57758fcd7760"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mátyás Barczy",
+      "Zsolt Páles"
+    ],
+    "locator": "Remark 2.2(i), final two sentences, p. 5. Theorem 2.1(i) and equation (2.1), p. 3. Definition 1.1 and the positive-integer convention, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Mátyás Barczy and Zsolt Páles posed the question in Remark 2.2(i). TrureTuring formalized a refutation at the cited fixed revision. Its counterexample uses a real matrix of size three and a function on the entire real line that satisfies (2.1) with equality for every input and fails the midpoint inequality.",
+    "revision": "b13ded3c4714eba9fb5e897429551daab9adcd31",
+    "sha256": "2bf757a31486a293fb3b095689e60f3705d69f38222e82387b1334dc5497009d"
+  },
+  "source_digest": "2bf757a31486a293fb3b095689e60f3705d69f38222e82387b1334dc5497009d",
+  "sources": {
+    "README.md": {
+      "sha256": "2bf757a31486a293fb3b095689e60f3705d69f38222e82387b1334dc5497009d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Matrix\n\n/-- A finite convex combination in the original interval subtype. -/\nprivate noncomputable def intervalCombination {I : Set ℝ} (hI : Convex ℝ I) {n : ℕ}\n    (w : Fin n → ℝ) (hw0 : ∀ i, 0 ≤ w i) (hw1 : ∑ i, w i = 1)\n    (x : Fin n → I) : I :=\n  ⟨∑ i, w i * (x i : ℝ), by\n    simpa only [smul_eq_mul] using hI.sum_mem\n      (fun i _ => hw0 i) hw1 (fun i _ => (x i).property)⟩\n\n/-- The arithmetic mean, with membership proved in the original interval. -/\nprivate noncomputable def intervalMean {I : Set ℝ} (hI : Convex ℝ I) {n : ℕ} (hn : 0 < n)\n    (x : Fin n → I) : I :=\n  intervalCombination hI (fun _ => (n : ℝ)⁻¹)\n    (fun _ => inv_nonneg.mpr (Nat.cast_nonneg n))\n    (by simp [ne_of_gt hn]) x\n\n/-- An actual matrix row output in the original interval. -/\nprivate noncomputable def intervalRow {I : Set ℝ} (hI : Convex ℝ I) {n : ℕ}\n    (P : Matrix (Fin n) (Fin n) ℝ) (hP : P ∈ doublyStochastic ℝ (Fin n))\n    (x : Fin n → I) (i : Fin n) : I :=\n  intervalCombination hI (P i)\n    (fun j => (mem_doublyStochastic_iff_sum.mp hP).1 i j)\n    ((mem_doublyStochastic_iff_sum.mp hP).2.1 i) x\n\n/-- Barczy–Páles, Remark 2.2(i), with the inequality from Theorem 2.1(i). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 0 < n) (I : Set ℝ), I.Nonempty → IsOpen I →\n    ∀ (hI : Convex ℝ I) (f : I → ℝ)\n      (P : Matrix (Fin n) (Fin n) ℝ) (hP : P ∈ doublyStochastic ℝ (Fin n)),\n      2 ≤ P.rank →\n      (∀ x : Fin n → I,\n        f (intervalMean hI hn x) ≤ (∑ i, f (intervalRow hI P hP x i)) / n) →\n      ∀ u v : I,\n        f (intervalMean hI (by norm_num : 0 < 2) ![u, v]) ≤ (f u + f v) / 2\n",
+    "state": "preparing",
+    "target_digest": "64299a8102e2c5fcddc1da7e6dc99459a685aad87c1e9b33d85a57758fcd7760"
+  },
+  "target_id": "proposition"
+}
